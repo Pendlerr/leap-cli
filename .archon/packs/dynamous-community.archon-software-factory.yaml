@@ -1,0 +1,2 @@
+settings:
+  validate_command: "node --test"

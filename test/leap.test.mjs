@@ -20,6 +20,12 @@ test('node leap.mjs 2024 prints 闰年 and exits 0', () => {
   assert.equal(result.stdout.trim(), '闰年');
 });
 
+test('node leap.mjs 1900 prints 平年 and exits 0', () => {
+  const result = spawnSync(process.execPath, [leapPath, '1900'], { encoding: 'utf8' });
+  assert.equal(result.status, 0);
+  assert.equal(result.stdout.trim(), '平年');
+});
+
 test('node leap.mjs abc prints the error and exits 1', () => {
   const result = spawnSync(process.execPath, [leapPath, 'abc'], { encoding: 'utf8' });
   assert.equal(result.status, 1);
